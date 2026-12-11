@@ -14,6 +14,11 @@
   );
 }
 
+// At rest the title starts flush left, so only its tail fades.
+.fadeEnd {
+  mask-image: linear-gradient(to right, #000 88%, transparent);
+}
+
 .track {
   display: inline-flex;
   gap: 3rem;

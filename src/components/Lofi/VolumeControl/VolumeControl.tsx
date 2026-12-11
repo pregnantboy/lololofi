@@ -1,4 +1,4 @@
-import { ChangeEvent, useCallback, useContext } from 'react'
+import { ChangeEvent, CSSProperties, useCallback, useContext } from 'react'
 
 import { MuteIcon, VolumeIcon } from 'components/common'
 import { LofiContext } from 'contexts/Lofi.context'
@@ -10,17 +10,15 @@ export const VolumeControl = () => {
 
   const onVolumeChange = useCallback(
     (event: ChangeEvent<HTMLInputElement>) => {
-      const newVal = +event.target.value / 100
-      dispatch({
-        type: 'VOLUME',
-        value: newVal,
-      })
+      dispatch({ type: 'VOLUME', value: +event.target.value / 100 })
     },
     [dispatch]
   )
   const onToggleMute = useCallback(() => {
     dispatch({ type: 'TOGGLE_MUTE' })
   }, [dispatch])
+
+  const level = isMuted ? 0 : Math.round(volume * 100)
 
   return (
     <div className={styles.container}>
@@ -36,8 +34,11 @@ export const VolumeControl = () => {
       <input
         type="range"
         aria-label="Volume"
-        defaultValue={volume * 100}
+        min={0}
+        max={100}
+        value={Math.round(volume * 100)}
         className={styles.slider}
+        style={{ '--v': `${level}%` } as CSSProperties}
         onChange={onVolumeChange}
       />
     </div>

@@ -19,7 +19,8 @@ export const Player = () => {
   const playerRef = useRef<HTMLVideoElement>(null)
 
   const changeState = useCallback(
-    (type: Exclude<LofiAction['type'], 'VOLUME'>) => () => dispatch({ type }),
+    (type: Exclude<LofiAction['type'], 'VOLUME' | 'SET_TRACK'>) => () =>
+      dispatch({ type }),
     [dispatch]
   )
 

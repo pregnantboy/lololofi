@@ -1,80 +1,60 @@
-@import '../../../styles/base';
-
-$thumb: 1rem;
-$track-height: 6px;
-
 .container {
   display: flex;
   align-items: center;
-  gap: 0.25rem;
-  min-width: 0;
+  gap: 4px;
+  padding-left: 4px;
+  color: var(--muted);
 }
 
 .muteBtn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  width: 2.5rem;
-  height: 2.5rem;
-  margin: $px;
-  @include pixel-icon-btn;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
 
   svg {
-    width: 1.35rem;
-    height: 1.35rem;
+    width: 18px;
+    height: 18px;
+  }
+
+  &:hover {
+    color: var(--ink);
+  }
+
+  &[aria-pressed='true'] {
+    color: var(--amber);
   }
 }
 
 .slider {
   -webkit-appearance: none;
   appearance: none;
-  width: 6.5rem;
-  max-width: 100%;
-  height: 1.5rem;
-  margin: 0;
-  background: transparent;
+  width: 96px;
+  height: 4px;
+  border-radius: 4px;
+  outline-offset: 6px;
+  background: linear-gradient(
+    to right,
+    var(--ink) var(--v, 50%),
+    rgba(246, 239, 216, 0.2) var(--v, 50%)
+  );
   cursor: pointer;
-
-  &::-webkit-slider-runnable-track {
-    height: $track-height;
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.3);
-    box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.45);
-  }
-
-  &::-moz-range-track {
-    height: $track-height;
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.3);
-    box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.45);
-  }
 
   &::-webkit-slider-thumb {
     -webkit-appearance: none;
-    width: $thumb;
-    height: $thumb;
-    margin-top: calc((#{$track-height} - #{$thumb}) / 2);
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--ink);
     border: 0;
-    border-radius: 999px;
-    background: var(--text);
-    box-shadow: 0 0 0 3px #0c0910, 0 3px 0 3px rgba(0, 0, 0, 0.45);
   }
 
   &::-moz-range-thumb {
-    width: $thumb;
-    height: $thumb;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--ink);
     border: 0;
-    border-radius: 999px;
-    background: var(--text);
-    box-shadow: 0 0 0 3px #0c0910, 0 3px 0 3px rgba(0, 0, 0, 0.45);
-  }
-
-  &:hover::-webkit-slider-thumb {
-    background: var(--accent);
-  }
-
-  &:hover::-moz-range-thumb {
-    background: var(--accent);
   }
 }

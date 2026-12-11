@@ -1,5 +1,7 @@
 $tablet-width: 768px;
 $mobile-width: 576px;
+// Where the radio dock folds into two rows.
+$dock-width: 761px;
 
 @mixin tablet {
   @media (max-width: #{$tablet-width - 0.01px}) {
@@ -9,6 +11,19 @@ $mobile-width: 576px;
 
 @mixin mobile {
   @media (max-width: #{$mobile-width - 0.01px}) {
+    @content;
+  }
+}
+
+@mixin compact {
+  @media (max-width: #{$dock-width - 0.01px}) {
+    @content;
+  }
+}
+
+// Short windows, like the 400px Chrome extension popup.
+@mixin short {
+  @media (max-height: 560px) {
     @content;
   }
 }

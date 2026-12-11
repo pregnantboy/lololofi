@@ -1,6 +1,10 @@
+import { City } from 'components/City'
 import { Lofi } from 'components/Lofi'
-import { Pomo, PomoBackground } from 'components/Pomo'
+import { Pomo } from 'components/Pomo'
+import { Toast } from 'components/Toast'
+import { TopBar } from 'components/TopBar'
 import { AppContextProvider } from 'contexts/App.context'
+import { CityContextProvider } from 'contexts/City.context'
 import { LofiContextProvider } from 'contexts/Lofi.context'
 import { PomoContextProvider } from 'contexts/Pomo.context'
 
@@ -11,17 +15,15 @@ function App() {
     <AppContextProvider>
       <PomoContextProvider>
         <LofiContextProvider>
-          <div className={styles.container}>
-            <div className={styles.background}>
-              <PomoBackground />
-              <div className={styles.pomo}>
-                <Pomo />
-              </div>
-            </div>
-            <div className={styles.lofi}>
+          <CityContextProvider>
+            <div className={styles.container}>
+              <City />
+              <TopBar />
+              <Pomo />
+              <Toast />
               <Lofi />
             </div>
-          </div>
+          </CityContextProvider>
         </LofiContextProvider>
       </PomoContextProvider>
     </AppContextProvider>

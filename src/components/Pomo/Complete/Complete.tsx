@@ -1,48 +1,68 @@
 import { useContext } from 'react'
 
-import { Button } from 'components/common'
+import { Button, CupIcon } from 'components/common'
+import { CityContext } from 'contexts/City.context'
 import { LONG_BREAK_MINUTES, PomoContext } from 'contexts/Pomo.context'
+import { useSpaceKey } from 'hooks'
+import { getPartOfDay, numberWord } from 'utils/time'
 
+import pomoStyles from '../Pomo.module.scss'
 import styles from './Complete.module.scss'
 
+const TONIGHT = {
+  morning: 'this morning',
+  afternoon: 'this afternoon',
+  night: 'tonight',
+}
+
+/** Fireworks and searchlights over the tower you just finished. */
 export const Complete = () => {
-  const { task, breakMinutes, completedSessions, dispatch } =
+  const { task, minutes, breakMinutes, completedSessions, dispatch } =
     useContext(PomoContext)
+  const { progress } = useContext(CityContext)
 
   const isLongBreak = breakMinutes === LONG_BREAK_MINUTES
+  const when = TONIGHT[getPartOfDay()]
+  const startBreak = () => dispatch({ type: 'BREAK' })
+  useSpaceKey(startBreak)
+
+  let line: string
+  if (isLongBreak) {
+    line = 'Four in a row, so have a long break.'
+  } else if (completedSessions === 1) {
+    line = `First tower ${when}.`
+  } else {
+    line = `That's ${completedSessions} ${when}.`
+  }
 
   return (
-    <div className={styles.container}>
-      <h2>Nice work!</h2>
-      {task && <p className={styles.task}>{task}</p>}
-      <p className={styles.count}>
-        {completedSessions} session{completedSessions === 1 ? '' : 's'} this
-        sitting
+    <>
+      <h2 className={styles.title}>
+        Tower <em>{numberWord(progress.towers)}</em>, lit.
+      </h2>
+      <p className={pomoStyles.hint}>
+        {minutes} {minutes === 1 ? 'minute' : 'minutes'} on{' '}
+        <b>{task || 'deep work'}</b>. {line}
       </p>
-      <p className={styles.prompt}>
-        {isLongBreak ? 'Time for a long break' : 'Take a breather'}
-      </p>
-      <div className={styles.buttonRow}>
+      <div className={pomoStyles.controls}>
         <Button
+          variant="primary"
           ga={{
             category: 'Break',
             action: isLongBreak ? 'startLongBreak' : 'startShortBreak',
           }}
-          onClick={() => dispatch({ type: 'BREAK' })}
+          onClick={startBreak}
         >
-          {breakMinutes} min break
+          <CupIcon />
+          Take {breakMinutes} minutes
         </Button>
         <Button
-          invert
-          ga={{
-            category: 'Break',
-            action: 'skipBreak',
-          }}
+          ga={{ category: 'Break', action: 'skipBreak' }}
           onClick={() => dispatch({ type: 'READY' })}
         >
-          Skip
+          Keep going
         </Button>
       </div>
-    </div>
+    </>
   )
 }

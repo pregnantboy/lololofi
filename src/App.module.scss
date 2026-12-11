@@ -1,50 +1,7 @@
-@import 'styles/base';
-
 .container {
   position: relative;
   height: 100vh;
   height: 100dvh;
   overflow: hidden;
-  display: flex;
-  flex-direction: column;
   background-color: var(--bg);
-}
-
-.background {
-  position: relative;
-  flex: 1;
-  min-height: 0;
-  width: 100%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 2rem 1rem 11rem;
-
-  @include mobile {
-    padding-bottom: 13rem;
-  }
-}
-
-.pomo {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-  display: flex;
-  justify-content: center;
-}
-
-.lofi {
-  position: fixed;
-  z-index: 2;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  display: flex;
-  justify-content: center;
-  padding: 0 1rem calc(1rem + env(safe-area-inset-bottom));
-  pointer-events: none;
-
-  > * {
-    pointer-events: auto;
-  }
 }

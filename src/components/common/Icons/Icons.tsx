@@ -100,10 +100,62 @@ export const SpinnerIcon = (props: IconProps) => (
   </Svg>
 )
 
-export const ImageIcon = (props: IconProps) => (
+export const MoonIcon = (props: IconProps) => (
   <Svg {...props}>
-    <rect x="3.5" y="4.5" width="17" height="15" rx="2.5" />
-    <circle cx="9" cy="10" r="1.5" />
-    <path d="M4 17l5-4.5 3.5 3 3-2.5 4.5 4" />
+    <path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z" />
   </Svg>
+)
+
+export const BulbIcon = (props: IconProps) => (
+  <Svg {...props}>
+    <path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3Z" />
+  </Svg>
+)
+
+export const CupIcon = (props: IconProps) => (
+  <Svg {...props}>
+    <path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9ZM16 11h1.5a2.5 2.5 0 0 1 0 5H16M8 3v3M12 3v3" />
+  </Svg>
+)
+
+export const SkipIcon = (props: IconProps) => (
+  <Svg {...props}>
+    <path d="m5 5 8 7-8 7V5ZM19 5v14" />
+  </Svg>
+)
+
+export const StopIcon = (props: IconProps) => (
+  <Svg {...props}>
+    <rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor" />
+  </Svg>
+)
+
+export const ChevronLeftIcon = (props: IconProps) => (
+  <Svg {...props}>
+    <path d="m15 18-6-6 6-6" />
+  </Svg>
+)
+
+export const ChevronRightIcon = (props: IconProps) => (
+  <Svg {...props}>
+    <path d="m9 18 6-6-6-6" />
+  </Svg>
+)
+
+/** Three little buildings with lit windows, the lololofi mark. */
+export const CityMark = (props: IconProps) => (
+  <svg viewBox="0 0 22 22" aria-hidden="true" focusable="false" {...props}>
+    <rect x="3" y="7" width="7" height="13" fill="currentColor" opacity=".35" />
+    <rect
+      x="11"
+      y="2"
+      width="8"
+      height="18"
+      fill="currentColor"
+      opacity=".55"
+    />
+    <rect x="13" y="5" width="2" height="2" fill="#ffb04a" />
+    <rect x="16" y="9" width="2" height="2" fill="#ffb04a" />
+    <rect x="5" y="10" width="2" height="2" fill="#ffb04a" />
+  </svg>
 )
