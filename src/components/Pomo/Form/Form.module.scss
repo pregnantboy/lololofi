@@ -46,7 +46,11 @@
     color: rgba(255, 176, 74, 0.5);
   }
 
-  &:focus {
+  // No box around the blanks: the underline turning solid is the focus cue.
+  &:focus,
+  &:focus-visible {
+    outline: none;
+    border-bottom-style: solid;
     border-bottom-color: var(--amber);
   }
 }
