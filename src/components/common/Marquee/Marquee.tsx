@@ -58,7 +58,10 @@ export const Marquee = ({
   return (
     <div
       ref={containerRef}
-      className={cx(styles.container, { [styles.fade]: isScrolling })}
+      className={cx(styles.container, {
+        [styles.fade]: isScrolling && !paused,
+        [styles.fadeEnd]: isScrolling && paused,
+      })}
     >
       <div
         className={cx(styles.track, { [styles.scrolling]: isScrolling })}

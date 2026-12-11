@@ -1,60 +1,67 @@
 @import '../../styles/base';
 
-.wrapper {
-  width: 100%;
-  max-width: 44rem;
-  padding: 0.9rem 1.25rem 0.75rem;
-  // No panel: the controls float straight on the scene.
-  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.6), 0 0 12px rgba(0, 0, 0, 0.5);
-}
-
-.nowPlaying {
-  display: flex;
-  justify-content: center;
-  padding-bottom: 0.35rem;
-}
-
-.container {
+.dock {
+  position: fixed;
+  z-index: 6;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: max(14px, env(safe-area-inset-bottom));
+  width: min(1120px, calc(100% - 24px));
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
-  gap: 0.75rem;
+  gap: 18px;
+  padding: 12px 14px 12px 12px;
+  border-radius: 26px;
+  background: var(--glass);
+  border: 1px solid var(--line);
+  backdrop-filter: blur(16px) saturate(1.2);
+  -webkit-backdrop-filter: blur(16px) saturate(1.2);
 
-  @include mobile {
-    grid-template-columns: auto 1fr;
+  @include compact {
+    grid-template-columns: minmax(0, 1fr) auto;
     grid-template-areas:
-      'center center'
-      'left right';
-    row-gap: 0.25rem;
+      'now ambience'
+      'tuner tuner';
+    gap: 10px 8px;
+    padding: 10px;
+    border-radius: 22px;
+    bottom: max(10px, env(safe-area-inset-bottom));
+    width: calc(100% - 20px);
   }
 }
 
-.left {
+.now {
   display: flex;
-  justify-content: flex-start;
-  gap: 0.25rem;
-
-  @include mobile {
-    grid-area: left;
-  }
-}
-
-.center {
-  display: flex;
-  justify-content: center;
-
-  @include mobile {
-    grid-area: center;
-  }
-}
-
-.right {
-  display: flex;
-  justify-content: flex-end;
   align-items: center;
-  gap: 0.5rem;
+  gap: 12px;
 
-  @include mobile {
-    grid-area: right;
+  @include compact {
+    grid-area: now;
+  }
+}
+
+.tuner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  @include compact {
+    grid-area: tuner;
+  }
+}
+
+.ambience {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  @include compact {
+    grid-area: ambience;
+
+    // The volume slider would crowd a phone; the hardware buttons do this.
+    > :nth-child(2) {
+      display: none;
+    }
   }
 }

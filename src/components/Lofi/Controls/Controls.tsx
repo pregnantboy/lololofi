@@ -1,90 +1,96 @@
-import { useCallback, useContext } from 'react'
+import { useContext } from 'react'
 import cx from 'classnames'
 
 import {
   ExternalLinkIcon,
   Marquee,
-  NextIcon,
   PauseIcon,
   PlayIcon,
-  PrevIcon,
   SpinnerIcon,
 } from 'components/common'
-import { LofiAction, LofiContext } from 'contexts/Lofi.context'
+import { LofiContext } from 'contexts/Lofi.context'
+
+import { stationFrequency } from '../Dial'
+
+import tracklist from 'assets/data/tracklist.json'
 
 import styles from './Control.module.scss'
 
-const Transport = () => {
+const PlayButton = () => {
   const { dispatch, isPlaying } = useContext(LofiContext)
 
-  const changeState = useCallback(
-    (type: Exclude<LofiAction['type'], 'VOLUME'>) => () => dispatch({ type }),
-    [dispatch]
-  )
-
   return (
-    <div className={styles.buttonRow}>
-      <button
-        type="button"
-        className={styles.controlBtn}
-        aria-label="Previous station"
-        onClick={changeState('PREV')}
-      >
-        <PrevIcon />
-      </button>
-      <button
-        type="button"
-        className={cx(styles.playBtn, { [styles.pulse]: isPlaying })}
-        aria-label={isPlaying ? 'Pause' : 'Play'}
-        onClick={changeState(isPlaying ? 'PAUSE' : 'PLAY')}
-      >
-        {isPlaying ? <PauseIcon /> : <PlayIcon />}
-      </button>
-      <button
-        type="button"
-        className={styles.controlBtn}
-        aria-label="Next station"
-        onClick={changeState('NEXT')}
-      >
-        <NextIcon />
-      </button>
-    </div>
+    <button
+      type="button"
+      className={cx(styles.play, { [styles.playing]: isPlaying })}
+      aria-label={isPlaying ? 'Pause radio' : 'Play radio'}
+      onClick={() => dispatch({ type: isPlaying ? 'PAUSE' : 'PLAY' })}
+    >
+      {isPlaying ? <PauseIcon /> : <PlayIcon />}
+    </button>
   )
 }
 
-const NowPlaying = () => {
-  const { isPlaying, trackName, trackUrl, isBuffering } =
-    useContext(LofiContext)
+interface NowPlayingProps {
+  /** Station under the needle while tuning, -1 between stations. */
+  preview: number | null
+}
+
+const NowPlaying = ({ preview }: NowPlayingProps) => {
+  const {
+    isPlaying,
+    trackName,
+    trackUrl,
+    trackIndex,
+    trackCount,
+    isBuffering,
+  } = useContext(LofiContext)
+
+  const tuning = preview !== null
+  const shownIndex = tuning && preview >= 0 ? preview : trackIndex
+  const freq = stationFrequency(shownIndex, trackCount)
+  const title =
+    tuning && preview < 0
+      ? 'Between stations'
+      : (tracklist[shownIndex]?.title ?? trackName)
+
+  let status: string
+  if (tuning) {
+    status = preview < 0 ? 'Keep turning the dial' : 'Let go to tune in'
+  } else if (isBuffering && isPlaying) {
+    status = 'Tuning in'
+  } else if (isPlaying) {
+    status = `Station ${trackIndex + 1} of ${trackCount} · live`
+  } else {
+    status = 'Tap play to tune in'
+  }
 
   return (
-    <div className={styles.trackName}>
-      {isBuffering ? (
-        <SpinnerIcon className={styles.bufferingIcon} aria-label="Buffering" />
-      ) : (
-        <span
-          className={cx(styles.equalizer, { [styles.playing]: isPlaying })}
-          aria-hidden="true"
+    <div className={styles.nowPlaying}>
+      <span className={styles.freq}>
+        {tuning && preview < 0 ? '- - . -' : freq.toFixed(1)} FM
+      </span>
+      <span className={styles.station} aria-live="polite">
+        <Marquee paused={!isPlaying || isBuffering}>{title}</Marquee>
+      </span>
+      <span className={styles.status}>
+        {isBuffering && isPlaying && !tuning && (
+          <SpinnerIcon className={styles.spinner} aria-hidden="true" />
+        )}
+        <span>{status}</span>
+        <a
+          className={styles.sourceLink}
+          href={trackUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Open this stream on YouTube"
+          title="Open on YouTube"
         >
-          <i />
-          <i />
-          <i />
-        </span>
-      )}
-      <div className={styles.marquee} aria-live="polite">
-        <Marquee paused={!isPlaying || isBuffering}>{trackName}</Marquee>
-      </div>
-      <a
-        className={styles.sourceLink}
-        href={trackUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Open this stream on YouTube"
-        title="Open on YouTube"
-      >
-        <ExternalLinkIcon />
-      </a>
+          <ExternalLinkIcon />
+        </a>
+      </span>
     </div>
   )
 }
 
-export const Controls = { Transport, NowPlaying }
+export const Controls = { PlayButton, NowPlaying }

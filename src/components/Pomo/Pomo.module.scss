@@ -1,75 +1,88 @@
 @import '../../styles/base';
 
-.container {
-  width: 100%;
-  max-width: 28rem;
-  display: flex;
-  justify-content: center;
-}
-
-.inner {
-  width: 100%;
-}
-
-// No box: content sits straight on the scene, with a soft edgeless pool of
-// shade behind it so text stays readable over the busy art.
-.panel {
-  position: relative;
-  isolation: isolate;
-  padding: 2.5rem 2rem;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55), 0 2px 18px rgba(0, 0, 0, 0.45);
-
-  &:before {
-    content: '';
-    position: absolute;
-    inset: -3rem -4rem;
-    z-index: -1;
-    pointer-events: none;
-    background: radial-gradient(
-      closest-side,
-      rgba(10, 7, 14, 0.62),
-      rgba(10, 7, 14, 0.38) 55%,
-      rgba(10, 7, 14, 0) 100%
-    );
-  }
-
-  @include mobile {
-    padding: 2rem 0.5rem;
-
-    &:before {
-      inset: -2rem -1.5rem;
-    }
-  }
-}
-
-// Fixed full-screen pixel art, kept crisp when scaled up.
-.backgroundImg {
+.stage {
   position: fixed;
-  inset: 0;
-  z-index: 0;
-  background-position: center;
-  background-repeat: no-repeat;
-  background-size: cover;
-  image-rendering: pixelated;
-  transform: scale(1);
-  transition: filter 1s linear, opacity 1s linear, transform 1s linear;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 100px;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  padding: 70px 20px 10px;
+  pointer-events: none;
 
-  // Soft scrim so text stays readable on top of the busy scene.
-  &:after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(
-        ellipse at center,
-        rgba(8, 6, 12, 0.1) 0%,
-        rgba(8, 6, 12, 0.45) 100%
-      ),
-      linear-gradient(to top, rgba(8, 6, 12, 0.6), transparent 40%);
+  @include compact {
+    bottom: 150px;
+    padding-top: 64px;
   }
 
-  &.blur {
-    filter: blur(10px);
-    opacity: 0.5;
-    transform: scale(1.04);
+  @include short {
+    padding-top: 56px;
+  }
+}
+
+.screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 18px;
+  width: min(860px, 100%);
+  pointer-events: auto;
+  text-shadow: var(--glow-text);
+  animation: enter 0.9s $ease-out both;
+
+  @include short {
+    gap: 10px;
+  }
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+    filter: blur(6px);
+  }
+}
+
+// Shared pieces used by more than one screen.
+.controls {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+  text-shadow: none;
+}
+
+.intent {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(24px, 3vw, 34px);
+  line-height: 1.15;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.meta {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--muted);
+  letter-spacing: 0.02em;
+
+  i {
+    font-style: normal;
+    color: var(--amber);
+  }
+}
+
+.hint {
+  color: var(--muted);
+  font-size: 15px;
+  max-width: 36em;
+
+  b {
+    color: var(--ink);
+    font-weight: 500;
   }
 }

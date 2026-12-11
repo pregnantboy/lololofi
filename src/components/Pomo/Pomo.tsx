@@ -1,5 +1,4 @@
 import { useContext, useMemo } from 'react'
-import cx from 'classnames'
 
 import { PomoContext } from 'contexts/Pomo.context'
 
@@ -11,10 +10,9 @@ import { Timer } from './Timer'
 
 import styles from './Pomo.module.scss'
 
+/** The words float in the sky above the city; each state fades in fresh. */
 const Pomo = () => {
   const { state } = useContext(PomoContext)
-  // The breathing exercise floats on the scene; every other state gets a panel.
-  const hasPanel = state !== 'STARTING'
 
   const component = useMemo(() => {
     switch (state) {
@@ -34,8 +32,8 @@ const Pomo = () => {
   }, [state])
 
   return (
-    <div className={styles.container}>
-      <div className={cx(styles.inner, { [styles.panel]: hasPanel })}>
+    <div className={styles.stage}>
+      <div key={state} className={styles.screen}>
         {component}
       </div>
     </div>

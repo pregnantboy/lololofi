@@ -5,7 +5,8 @@ import cx from 'classnames'
 import styles from './Button.module.scss'
 
 interface ButtonProps extends ComponentPropsWithoutRef<'button'> {
-  invert?: boolean
+  /** glass: frosted pill. primary: amber pill. hero: the big start button. */
+  variant?: 'glass' | 'primary' | 'hero'
   ga?: {
     category: string
     action: string
@@ -14,7 +15,14 @@ interface ButtonProps extends ComponentPropsWithoutRef<'button'> {
 }
 
 const Button = (props: ButtonProps) => {
-  const { children, invert, className, ga, onClick, ...otherProps } = props
+  const {
+    children,
+    variant = 'glass',
+    className,
+    ga,
+    onClick,
+    ...otherProps
+  } = props
 
   function onTrackedClick(e: React.MouseEvent<HTMLButtonElement>) {
     if (ga) {
@@ -27,7 +35,7 @@ const Button = (props: ButtonProps) => {
     <button
       {...otherProps}
       onClick={onTrackedClick}
-      className={cx(invert ? styles.invertButton : styles.button, className)}
+      className={cx(styles.button, styles[variant], className)}
     >
       {children}
     </button>

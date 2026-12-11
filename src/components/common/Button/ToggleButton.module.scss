@@ -1,22 +1,30 @@
-@import '../../../styles/base';
-
 .toggleButton {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 2.5rem;
-  height: 2.5rem;
-  margin: $px;
-  user-select: none;
-  @include pixel-icon-btn;
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  border: 1px solid transparent;
+  color: var(--muted);
+  transition:
+    color 0.2s,
+    background 0.2s,
+    border-color 0.2s;
 
   svg {
-    width: 1.35rem;
-    height: 1.35rem;
+    width: 20px;
+    height: 20px;
+  }
+
+  &:hover {
+    color: var(--ink);
+    background: rgba(246, 239, 216, 0.06);
   }
 
   &[aria-pressed='true'] {
-    @include pixel-accent;
-    filter: none;
+    color: var(--amber);
+    background: rgba(255, 176, 74, 0.12);
+    border-color: rgba(255, 176, 74, 0.35);
   }
 }

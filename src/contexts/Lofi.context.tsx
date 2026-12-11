@@ -29,6 +29,7 @@ export type LofiAction =
   | { type: 'PLAY' }
   | { type: 'TOGGLE_MUTE' }
   | { type: 'VOLUME'; value: number }
+  | { type: 'SET_TRACK'; index: number }
   | { type: 'BUFFER_START' }
   | { type: 'BUFFER_END' }
 
@@ -93,6 +94,14 @@ const reducer = (
         ...getTrack(newTrackIndex),
       }
     }
+    case 'SET_TRACK':
+      if (action.index === prevState.trackIndex) {
+        return prevState
+      }
+      return {
+        ...prevState,
+        ...getTrack(action.index),
+      }
     case 'VOLUME':
       return {
         ...prevState,

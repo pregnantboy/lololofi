@@ -1,39 +1,38 @@
 @import './base';
 
+// Night indigo ground, lamplight amber for what you earn, moon cream for ink.
 :root {
-  --font-sans: 'Nunito', system-ui, -apple-system, 'Segoe UI', Roboto,
-    'Helvetica Neue', sans-serif;
-  // Pixel face for headings, labels, buttons and the clock, to match the scene.
-  --font-pixel: 'VT323', var(--font-sans);
+  color-scheme: dark;
 
-  --bg: #0d0b10;
-  --text: #f6f1ea;
-  --text-muted: rgba(246, 241, 234, 0.68);
-  --text-faint: rgba(246, 241, 234, 0.5);
+  --font-serif: 'Instrument Serif', Georgia, serif;
+  --font-sans: 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', Roboto,
+    sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
 
-  --accent: #f4a259;
-  --accent-hover: #f8b57a;
-  --accent-ink: #1a1007;
+  --bg: #0b0a1f;
+  --ink: #f6efd8;
+  --muted: #c9bfd8;
+  --faint: #8f86a8;
 
-  --field: rgba(255, 255, 255, 0.09);
-  --field-hover: rgba(255, 255, 255, 0.16);
-  --border: rgba(255, 255, 255, 0.12);
+  --amber: #ffb04a;
+  --amber-ink: #2a1500;
+  --amber-soft: rgba(255, 176, 74, 0.55);
 
-  --radius-lg: 20px;
-  --radius-md: 14px;
-  --radius-pill: 999px;
-  --blur: blur(22px) saturate(140%);
-  --shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+  --glass: rgba(14, 11, 30, 0.62);
+  --line: rgba(246, 239, 216, 0.14);
+  --line-strong: rgba(246, 239, 216, 0.35);
+  --glow-text: 0 2px 30px rgba(5, 4, 15, 0.9), 0 1px 3px rgba(5, 4, 15, 0.8);
 
-  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 html,
 body {
   background-color: var(--bg);
-  color: var(--text);
+  color: var(--ink);
   font-family: var(--font-sans);
   font-size: 16px;
+  line-height: 1.5;
   margin: 0;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -62,12 +61,13 @@ body {
 *:before,
 *:after {
   box-sizing: border-box;
+  min-width: 0;
 }
 
-body,
 button,
 input {
-  font-family: var(--font-sans);
+  font: inherit;
+  color: inherit;
 }
 
 h1,
@@ -78,39 +78,31 @@ p {
   font-weight: 400;
 }
 
-h1,
-h2,
-h3,
-label {
-  font-family: var(--font-pixel);
-}
-
-h2 {
-  font-size: 1.25rem;
-  line-height: 1.3;
-}
-
-p {
-  font-size: 1rem;
-  line-height: 1.5;
-}
-
 button {
   border: none;
   background: none;
-  color: inherit;
   padding: 0;
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--amber);
   outline-offset: 3px;
 }
 
 ::selection {
-  background: var(--accent);
-  color: var(--accent-ink);
+  background: var(--amber);
+  color: var(--amber-ink);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
 }
 
 @media (prefers-reduced-motion: reduce) {

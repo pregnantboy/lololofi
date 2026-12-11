@@ -1,0 +1,27 @@
+@import '../../styles/base';
+
+.toast {
+  position: fixed;
+  z-index: 7;
+  left: 50%;
+  top: 76px;
+  transform: translate(-50%, -10px);
+  opacity: 0;
+  pointer-events: none;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: var(--glass);
+  border: 1px solid var(--line);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  font-size: 14px;
+  white-space: nowrap;
+  transition:
+    opacity 0.4s $ease-out,
+    transform 0.4s $ease-out;
+
+  &.on {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
