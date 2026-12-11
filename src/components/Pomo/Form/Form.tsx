@@ -81,6 +81,10 @@ const Form = () => {
           placeholder="the essay"
           autoComplete="off"
           spellCheck={false}
+          autoCorrect="off"
+          autoCapitalize="off"
+          data-gramm="false"
+          data-enable-grammarly="false"
           autoFocus
         />{' '}
         for{' '}
@@ -94,6 +98,7 @@ const Form = () => {
           onChange={(e) => onMinutesChange(e.target.value)}
           inputMode="numeric"
           autoComplete="off"
+          spellCheck={false}
           aria-invalid={!isValid}
         />
         &nbsp;min.
